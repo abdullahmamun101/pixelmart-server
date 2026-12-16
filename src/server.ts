@@ -1,4 +1,6 @@
 
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./config/auth.js";
 import { db } from "./config/db.js";
 import "dotenv/config";
 import express from "express";
@@ -6,6 +8,8 @@ import cors from "cors";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.all("/api/auth/*splat", toNodeHandler(auth));
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
