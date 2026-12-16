@@ -4,8 +4,15 @@ import { client, db } from "./db.js";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
+  baseURL: process.env.BETTER_AUTH_URL as string,
   trustedOrigins: [process.env.CLIENT_URL as string],
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+    },
+  },
   hooks: {
     before: async (context) => {
       const { path, body } = context as unknown as {
