@@ -5,6 +5,8 @@ import { db } from "./config/db.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import meRouter from "./routes/me.js";
 import uploadRouter from "./modules/upload/upload.routes.js";
+import categoryRouter from "./modules/category/category.routes.js";
+import { ensureCategoryIndexes } from "./modules/category/category.repository.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -15,6 +17,7 @@ app.all("/api/auth/*splat", toNodeHandler(auth));
 app.use(express.json({ limit: "8mb" }));
 app.use("/api", meRouter);
 app.use("/api/upload", uploadRouter);
+app.use("/api", categoryRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
@@ -25,5 +28,6 @@ app.use(errorHandler);
 
 const port = Number(process.env.PORT) || 5000;
 await db.command({ ping: 1 });  
+await ensureCategoryIndexes();
 console.log("MongoDB connected");
 app.listen(port, () => console.log("Server on", port));
