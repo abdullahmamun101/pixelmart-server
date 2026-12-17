@@ -11,7 +11,7 @@ function escapeRegex(value: string) { return value.replace(/[.*+?^${}()|[\]\\]/g
 function parseNumber(value: unknown) { return typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value)) ? Number(value) : null; }
 function publicProduct(product: Product & { _id: ObjectId }, categoryName?: string, sellerName?: string) { const { sellerId, categoryId, fileKey: _fileKey, ...rest } = product; return { ...rest, id: String(product._id), sellerId: String(sellerId), categoryId: String(categoryId), ...(categoryName ? { categoryName } : {}), ...(sellerName ? { sellerName } : {}) }; }
 
-async function enrich(products: Array<Product & { _id: ObjectId }>) {
+export async function enrich(products: Array<Product & { _id: ObjectId }>) {
   const sellerIds = [...new Set(products.map((product) => product.sellerId.toString()))].map((id) => new ObjectId(id));
   const categoryIds = [...new Set(products.map((product) => product.categoryId.toString()))].map((id) => new ObjectId(id));
   const [sellers, categories] = await Promise.all([
@@ -38,7 +38,13 @@ export async function listPublicProducts(req: Request, res: Response) {
     return;
   }
   const filter: Record<string, unknown> = { status: "approved" };
-  if (search) { const pattern = new RegExp(escapeRegex(search), "i"); filter.$or = [{ name: pattern }, { description: pattern }, { shortDescription: pattern }, { tags: pattern }]; }
+  if (search) {
+    const pattern = new RegExp(escapeRegex(search), "i");
+    const matchingCreators = await db.collection("users").find({ name: pattern }, { projection: { _id: 1 } }).toArray();
+    const searchClauses: Array<Record<string, unknown>> = [{ name: pattern }, { description: pattern }, { shortDescription: pattern }, { tags: pattern }, { fileType: pattern }];
+    if (matchingCreators.length) searchClauses.push({ sellerId: { $in: matchingCreators.map((creator) => creator._id) } });
+    filter.$or = searchClauses;
+  }
   if (category) filter.categoryId = new ObjectId(category);
   if (fileType) filter.fileType = fileType;
   if (rating !== null) filter.averageRating = { $gte: rating };
