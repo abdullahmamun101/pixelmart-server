@@ -8,6 +8,8 @@ import uploadRouter from "./modules/upload/upload.routes.js";
 import categoryRouter from "./modules/category/category.routes.js";
 import { ensureCategoryIndexes } from "./modules/category/category.repository.js";
 import sellerApplicationRouter from "./modules/seller-application/seller-application.routes.js";
+import productRouter from "./modules/product/product.routes.js";
+import { ensureProductIndexes } from "./modules/product/product.repository.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -20,6 +22,7 @@ app.use("/api", meRouter);
 app.use("/api/upload", uploadRouter);
 app.use("/api", categoryRouter);
 app.use("/api", sellerApplicationRouter);
+app.use("/api", productRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
@@ -31,5 +34,6 @@ app.use(errorHandler);
 const port = Number(process.env.PORT) || 5000;
 await db.command({ ping: 1 });  
 await ensureCategoryIndexes();
+await ensureProductIndexes();
 console.log("MongoDB connected");
 app.listen(port, () => console.log("Server on", port));
