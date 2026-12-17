@@ -32,5 +32,9 @@ export async function ensureProductIndexes() {
     productsCollection.createIndex({ sellerId: 1, createdAt: -1 }),
     productsCollection.createIndex({ status: 1, createdAt: -1 }),
     productsCollection.createIndex({ categoryId: 1, status: 1 }),
+    productsCollection.createIndex({ name: 1 }),
+    productsCollection.createIndex({ tags: 1 }),
+    productsCollection.createIndex({ totalSales: -1, createdAt: -1 }),
+    productsCollection.createIndex({ averageRating: -1 }),
   ]);
 }
