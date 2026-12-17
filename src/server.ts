@@ -7,6 +7,7 @@ import meRouter from "./routes/me.js";
 import uploadRouter from "./modules/upload/upload.routes.js";
 import categoryRouter from "./modules/category/category.routes.js";
 import { ensureCategoryIndexes } from "./modules/category/category.repository.js";
+import sellerApplicationRouter from "./modules/seller-application/seller-application.routes.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -18,6 +19,7 @@ app.use(express.json({ limit: "8mb" }));
 app.use("/api", meRouter);
 app.use("/api/upload", uploadRouter);
 app.use("/api", categoryRouter);
+app.use("/api", sellerApplicationRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
