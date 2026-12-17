@@ -1,0 +1,6 @@
+import crypto from "node:crypto";
+
+function stripeKey() { const key = process.env.STRIPE_SECRET_KEY; if (!key) throw new Error("STRIPE_SECRET_KEY is not configured."); return key; }
+export async function stripeRequest(path: string, params?: URLSearchParams) { const response = await fetch(`https://api.stripe.com/v1/${path}`, { method: params ? "POST" : "GET", headers: { Authorization: `Bearer ${stripeKey()}`, ...(params ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) }, body: params }); const body = await response.json().catch(() => ({})); if (!response.ok) throw new Error(body?.error?.message || "Stripe request failed."); return body; }
+export function signWebhook(payload: string, timestamp: string, secret: string) { return crypto.createHmac("sha256", secret).update(`${timestamp}.${payload}`).digest("hex"); }
+export function verifyWebhook(payload: string, header: string, secret: string) { const pieces = Object.fromEntries(header.split(",").map((part) => part.split("="))); const timestamp = pieces.t; const signature = pieces.v1; if (!timestamp || !signature || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false; const expected = signWebhook(payload, timestamp, secret); return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature)); }
