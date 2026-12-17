@@ -8,6 +8,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "promote-admin": "tsx src/scripts/promote-admin.ts",
+    "seed:categories": "tsx src/scripts/seed-categories.ts",
     "start": "node dist/server.js"
   },
   "keywords": [],
