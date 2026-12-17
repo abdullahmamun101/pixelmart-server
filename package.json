@@ -9,6 +9,7 @@
     "build": "tsc",
     "promote-admin": "tsx src/scripts/promote-admin.ts",
     "seed:categories": "tsx src/scripts/seed-categories.ts",
+    "seed:products": "tsx src/scripts/seed-products.ts",
     "start": "node dist/server.js"
   },
   "keywords": [],
