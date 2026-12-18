@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { verifyAdmin } from "../../middlewares/auth.middleware.js";
+import { blockUser, changeUserRole, getAdminOrder, getAdminOverview, getAdminPayment, getAdminUser, listAdminOrders, listAdminPayments, listAdminUsers, unblockUser } from "./admin.controller.js";
+const router = Router();
+router.get("/admin/overview", verifyAdmin, getAdminOverview);
+router.get("/admin/users", verifyAdmin, listAdminUsers);
+router.get("/admin/users/:id", verifyAdmin, getAdminUser);
+router.patch("/admin/users/:id/role", verifyAdmin, changeUserRole);
+router.patch("/admin/users/:id/block", verifyAdmin, blockUser);
+router.patch("/admin/users/:id/unblock", verifyAdmin, unblockUser);
+router.get("/admin/orders", verifyAdmin, listAdminOrders);
+router.get("/admin/orders/:id", verifyAdmin, getAdminOrder);
+router.get("/admin/payments", verifyAdmin, listAdminPayments);
+router.get("/admin/payments/:id", verifyAdmin, getAdminPayment);
+export default router;
