@@ -72,8 +72,7 @@ export async function getPublicProduct(req: Request, res: Response) {
   const [enriched] = await enrich([product as Product & { _id: ObjectId }]);
   const category = await categoriesCollection.findOne({ _id: product.categoryId }, { projection: { name: 1 } });
   const seller = await db.collection("users").findOne({ _id: product.sellerId }, { projection: { name: 1, image: 1 } });
-  const reviews = await db.collection("reviews").find({ productId: product._id }).sort({ createdAt: -1 }).toArray();
-  res.json({ product: { ...enriched, category: category ? { id: String(category._id), name: category.name } : null, seller: seller ? { id: String(seller._id), name: seller.name, image: seller.image || null } : null, reviews: reviews.map((review) => ({ ...review, _id: undefined, productId: undefined })) } });
+  res.json({ product: { ...enriched, category: category ? { id: String(category._id), name: category.name } : null, seller: seller ? { id: String(seller._id), name: seller.name, image: seller.image || null } : null } });
 }
 
 export async function getPublicSeller(req: Request, res: Response) {
