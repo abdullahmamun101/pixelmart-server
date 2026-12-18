@@ -21,6 +21,7 @@ import sellerRouter from "./modules/seller/seller.routes.js";
 import { ensureSellerIndexes } from "./modules/seller/seller.repository.js";
 import adminRouter from "./modules/admin/admin.routes.js";
 import { ensureAdminIndexes } from "./modules/admin/admin.repository.js";
+import aiRouter from "./modules/ai/ai.routes.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -40,6 +41,7 @@ app.use("/api", reviewRouter);
 app.use("/api", buyerRouter);
 app.use("/api", sellerRouter);
 app.use("/api", adminRouter);
+app.use("/api", aiRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
