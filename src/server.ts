@@ -13,6 +13,8 @@ import { ensureProductIndexes } from "./modules/product/product.repository.js";
 import commerceRouter from "./modules/commerce/commerce.routes.js";
 import { ensureCommerceIndexes } from "./modules/commerce/commerce.repository.js";
 import { handleWebhook } from "./modules/commerce/commerce.controller.js";
+import reviewRouter from "./modules/review/review.routes.js";
+import { ensureReviewIndexes } from "./modules/review/review.repository.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -28,6 +30,7 @@ app.use("/api", categoryRouter);
 app.use("/api", sellerApplicationRouter);
 app.use("/api", productRouter);
 app.use("/api", commerceRouter);
+app.use("/api", reviewRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "PixelMart server running" });
@@ -41,5 +44,6 @@ await db.command({ ping: 1 });
 await ensureCategoryIndexes();
 await ensureProductIndexes();
 await ensureCommerceIndexes();
+await ensureReviewIndexes();
 console.log("MongoDB connected");
 app.listen(port, () => console.log("Server on", port));
